@@ -9,17 +9,59 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Heart, Brain, AlertTriangle, MessageCircle, Send, Phone, ArrowLeft, LogOut } from "lucide-react";
+import { Heart, Brain, AlertTriangle, MessageCircle, Send, Phone, ArrowLeft, LogOut, User } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const CategoryCard = ({ icon: Icon, title, description, color, gradient, onClick, testId }) => (
+const Header = ({ user, onAuthClick, onLogout }) => (
+  <header data-testid="site-header" className="site-header">
+    <div className="header-container">
+      <div className="logo-section">
+        <MessageCircle className="logo-icon" />
+        <span className="logo-text">MingleMind</span>
+      </div>
+      <div className="header-actions">
+        {user ? (
+          <div className="user-section">
+            <span data-testid="header-user-name" className="user-name">
+              <User className="w-4 h-4" />
+              {user.name}
+            </span>
+            <Button 
+              data-testid="header-logout-btn"
+              onClick={onLogout} 
+              variant="outline" 
+              className="logout-btn"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
+        ) : (
+          <Button 
+            data-testid="header-login-btn"
+            onClick={onAuthClick}
+            className="login-btn"
+          >
+            <User className="w-4 h-4 mr-2" />
+            Login / Sign Up
+          </Button>
+        )}
+      </div>
+    </div>
+  </header>
+);
+
+const CategoryCard = ({ icon: Icon, title, description, color, gradient, onClick, testId, imageUrl }) => (
   <Card 
     data-testid={testId}
-    className={`group cursor-pointer backdrop-blur-lg bg-white/80 border-2 transition-all duration-300 hover:scale-105 hover:shadow-2xl ${color}`}
+    className={`group cursor-pointer backdrop-blur-lg bg-white/90 border-2 transition-all duration-300 hover:scale-105 hover:shadow-2xl ${color} overflow-hidden`}
     onClick={onClick}
   >
+    <div className="category-image-wrapper">
+      <img src={imageUrl} alt={title} className="category-image" />
+    </div>
     <CardHeader className="text-center">
       <div className={`mx-auto w-20 h-20 rounded-full ${gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
         <Icon className="w-10 h-10 text-white" />
@@ -30,7 +72,7 @@ const CategoryCard = ({ icon: Icon, title, description, color, gradient, onClick
   </Card>
 );
 
-const LandingPage = ({ onCategorySelect, onAuthClick }) => {
+const LandingPage = ({ onCategorySelect, onAuthClick, user }) => {
   const categories = [
     {
       id: "general",
@@ -39,7 +81,8 @@ const LandingPage = ({ onCategorySelect, onAuthClick }) => {
       description: "Fever, Cold, Flu & Common Ailments",
       color: "border-sky-300 hover:border-sky-500",
       gradient: "bg-gradient-to-br from-sky-400 to-blue-500",
-      testId: "category-general"
+      testId: "category-general",
+      imageUrl: "https://images.unsplash.com/photo-1584652297942-bfac021933b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHx3ZWxsbmVzcyUyMGZldmVyfGVufDB8fHx8MTc2MjkyMjI5OXww&ixlib=rb-4.1.0&q=85"
     },
     {
       id: "mental",
@@ -48,7 +91,8 @@ const LandingPage = ({ onCategorySelect, onAuthClick }) => {
       description: "Depression, Anxiety & Emotional Support",
       color: "border-purple-300 hover:border-purple-500",
       gradient: "bg-gradient-to-br from-purple-400 to-pink-500",
-      testId: "category-mental"
+      testId: "category-mental",
+      imageUrl: "https://images.pexels.com/photos/32169145/pexels-photo-32169145.jpeg"
     },
     {
       id: "high_alert",
@@ -57,16 +101,23 @@ const LandingPage = ({ onCategorySelect, onAuthClick }) => {
       description: "Heart Attack, Stroke & Emergencies",
       color: "border-red-300 hover:border-red-500",
       gradient: "bg-gradient-to-br from-red-400 to-orange-500",
-      testId: "category-high-alert"
+      testId: "category-high-alert",
+      imageUrl: "https://images.unsplash.com/photo-1758219944702-29211c7afc24?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHw0fHxlbWVyZ2VuY3klMjBtZWRpY2FsfGVufDB8fHx8MTc2MjkyMjMxMXww&ixlib=rb-4.1.0&q=85"
     }
   ];
 
   return (
     <div className="landing-page">
       <div className="landing-hero">
+        <div className="hero-overlay"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NjI5MjIyOTN8MA&ixlib=rb-4.1.0&q=85"
+          alt="Healthcare Background"
+          className="hero-bg-image"
+        />
         <div className="hero-content">
-          <h1 data-testid="main-heading" className="hero-title">Your Health Companion</h1>
-          <p data-testid="hero-description" className="hero-subtitle">Get instant AI-powered health guidance for your concerns</p>
+          <h1 data-testid="main-heading" className="hero-title">MingleMind</h1>
+          <p data-testid="hero-description" className="hero-subtitle">Your AI-Powered Health Companion for Every Concern</p>
           <Button 
             data-testid="get-started-btn"
             onClick={onAuthClick}
@@ -147,7 +198,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent data-testid="auth-modal" className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle data-testid="auth-modal-title">Welcome to Health Companion</DialogTitle>
+          <DialogTitle data-testid="auth-modal-title">Welcome to MingleMind</DialogTitle>
           <DialogDescription>Sign in to start your health consultation</DialogDescription>
         </DialogHeader>
         <Tabs value={isLogin ? "login" : "signup"} onValueChange={(v) => setIsLogin(v === "login")}>
@@ -414,6 +465,7 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
+        {!selectedCategory && <Header user={user} onAuthClick={() => setShowAuth(true)} onLogout={handleLogout} />}
         <Routes>
           <Route
             path="/"
@@ -429,6 +481,7 @@ function App() {
                 <LandingPage
                   onCategorySelect={handleCategorySelect}
                   onAuthClick={() => setShowAuth(true)}
+                  user={user}
                 />
               )
             }
