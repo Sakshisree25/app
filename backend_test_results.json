@@ -1,93 +1,93 @@
 {
   "summary": {
     "total_tests": 14,
-    "passed_tests": 13,
-    "success_rate": 92.85714285714286
+    "passed_tests": 14,
+    "success_rate": 100.0
   },
   "test_results": [
     {
       "test": "Root API Endpoint",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:29:40.007627"
+      "timestamp": "2025-11-12T04:31:09.503446"
     },
     {
       "test": "User Signup",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:29:40.268376"
+      "timestamp": "2025-11-12T04:31:09.803175"
     },
     {
       "test": "Token Storage After Signup",
       "success": true,
       "details": "Token received and stored",
-      "timestamp": "2025-11-12T04:29:40.269099"
+      "timestamp": "2025-11-12T04:31:09.803839"
     },
     {
       "test": "User Login",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:29:40.525925"
+      "timestamp": "2025-11-12T04:31:10.103408"
     },
     {
       "test": "Token Update After Login",
       "success": true,
       "details": "New token received",
-      "timestamp": "2025-11-12T04:29:40.526581"
+      "timestamp": "2025-11-12T04:31:10.104163"
     },
     {
       "test": "Chat - General Health",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:30:01.620876"
+      "timestamp": "2025-11-12T04:31:34.982518"
     },
     {
       "test": "GPT-5 Response Generation",
       "success": true,
-      "details": "Response length: 1934 chars",
-      "timestamp": "2025-11-12T04:30:01.621532"
+      "details": "Response length: 2289 chars",
+      "timestamp": "2025-11-12T04:31:34.983163"
     },
     {
       "test": "Chat - Mental Health",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:30:27.226227"
+      "timestamp": "2025-11-12T04:32:03.842847"
     },
     {
       "test": "Chat - High Alert",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:30:48.413935"
+      "timestamp": "2025-11-12T04:32:25.809055"
     },
     {
       "test": "Emergency Helplines",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:30:48.484251"
+      "timestamp": "2025-11-12T04:32:25.876967"
     },
     {
       "test": "Helpline Categories",
       "success": true,
-      "details": "Found: {'high_alert', 'general', 'mental'}, Expected: {'high_alert', 'general', 'mental'}",
-      "timestamp": "2025-11-12T04:30:48.484951"
+      "details": "Found: {'general', 'high_alert', 'mental'}, Expected: {'general', 'high_alert', 'mental'}",
+      "timestamp": "2025-11-12T04:32:25.877683"
     },
     {
       "test": "Indian Emergency Numbers",
       "success": true,
       "details": "Found 5 Indian emergency numbers",
-      "timestamp": "2025-11-12T04:30:48.484974"
+      "timestamp": "2025-11-12T04:32:25.877701"
     },
     {
       "test": "Unauthorized Chat Access",
-      "success": false,
-      "details": "Status: 403 (Expected: 401), Response: {'detail': 'Not authenticated'}",
-      "timestamp": "2025-11-12T04:30:48.528861"
+      "success": true,
+      "details": "Status: 403",
+      "timestamp": "2025-11-12T04:32:25.913993"
     },
     {
       "test": "Chat - Invalid Category",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-12T04:30:56.823792"
+      "timestamp": "2025-11-12T04:32:39.684368"
     }
   ]
 }
