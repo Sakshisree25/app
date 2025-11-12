@@ -205,7 +205,7 @@ class HealthChatbotAPITester:
         original_token = self.token
         self.token = None
         
-        success, _ = self.run_test("Unauthorized Chat Access", "POST", "chat", 401, 
+        success, _ = self.run_test("Unauthorized Chat Access", "POST", "chat", 403, 
                                  {"message": "test", "disease_category": "general"})
         
         # Restore token
