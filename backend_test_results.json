@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "total_tests": 12,
+    "passed_tests": 5,
+    "success_rate": 41.66666666666667
+  },
+  "test_results": [
+    {
+      "test": "Root API Endpoint",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-12T04:28:03.296900"
+    },
+    {
+      "test": "User Signup",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-12T04:28:03.607039"
+    },
+    {
+      "test": "Token Storage After Signup",
+      "success": true,
+      "details": "Token received and stored",
+      "timestamp": "2025-11-12T04:28:03.607687"
+    },
+    {
+      "test": "User Login",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-12T04:28:03.866884"
+    },
+    {
+      "test": "Token Update After Login",
+      "success": true,
+      "details": "New token received",
+      "timestamp": "2025-11-12T04:28:03.867546"
+    },
+    {
+      "test": "Chat - General Health",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:28:13.901795"
+    },
+    {
+      "test": "GPT-5 Response Generation",
+      "success": false,
+      "details": "No response generated",
+      "timestamp": "2025-11-12T04:28:13.901825"
+    },
+    {
+      "test": "Chat - Mental Health",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:28:23.962296"
+    },
+    {
+      "test": "Chat - High Alert",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:28:34.022823"
+    },
+    {
+      "test": "Emergency Helplines",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:28:44.093543"
+    },
+    {
+      "test": "Unauthorized Chat Access",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:28:54.161762"
+    },
+    {
+      "test": "Chat - Invalid Category",
+      "success": false,
+      "details": "Error: HTTPSConnectionPool(host='healthassist-10.preview.emergentagent.com', port=443): Read timed out. (read timeout=10)",
+      "timestamp": "2025-11-12T04:29:04.222330"
+    }
+  ]
+}
